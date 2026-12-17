@@ -35,3 +35,23 @@ const io = new IntersectionObserver(entries => entries.forEach(en => {
 }), { threshold: 0.12 });
 document.querySelectorAll('.section__head, .price-card, .program, .schedule, .split__text, .split__media, .contact, .courtmap')
   .forEach(el => { el.classList.add('reveal'); io.observe(el); });
+
+// Intro video: 3D tilt-in on scroll + click to play
+const reelFrame = document.querySelector('.reel__frame');
+if (reelFrame) {
+  const upd = () => {
+    const r = reelFrame.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.6)));
+    reelFrame.style.setProperty('--p', p.toFixed(3));
+  };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  const poster = reelFrame.querySelector('.reel__poster');
+  poster.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(poster.dataset.reel) + '&show_text=false&autoplay=true&width=1280';
+    f.title = poster.dataset.title;
+    f.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+    f.allowFullscreen = true;
+    poster.replaceWith(f);
+  });
+}
