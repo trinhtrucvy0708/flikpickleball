@@ -55,3 +55,15 @@ if (reelFrame) {
     poster.replaceWith(f);
   });
 }
+
+// 3D court map: load inline on desktop, open full screen on phones
+const tourPoster = document.querySelector('.tour__poster');
+if (tourPoster) tourPoster.addEventListener('click', e => {
+  if (matchMedia('(max-width:760px)').matches) return;
+  e.preventDefault();
+  const f = document.createElement('iframe');
+  f.src = tourPoster.dataset.src;
+  f.title = tourPoster.dataset.title;
+  f.allow = 'fullscreen';
+  tourPoster.replaceWith(f);
+});
