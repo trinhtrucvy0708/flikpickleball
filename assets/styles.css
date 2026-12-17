@@ -4,10 +4,11 @@
   --teal:#2fb5b0; --teal-bg:#e6f6f5;
   --cream:#f6f1e7; --ink:#101426; --muted:#5b6275; --line:#e3e6ee;
   --r:18px;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{font-family:"Barlow",system-ui,sans-serif;font-size:17px;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -190,3 +191,30 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   .hero__content{padding:90px 0 56px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+/* sporty display type */
+.hero h1,.section__head h2,.split h2,.price-card h3,.program__body h3,.price b,.cost b,.time,.feature b,.logo__word,.hero__promo strong,.btn,.tab,.tag,.eyebrow,.what,.contact__item a b,.partners span{font-family:var(--display)}
+.hero h1{font-weight:900;font-size:clamp(3.4rem,10vw,7rem);line-height:.88;letter-spacing:-.01em}
+.section__head h2,.split h2{font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:0;line-height:1;font-size:clamp(2.4rem,5.5vw,3.8rem)}
+.price-card h3,.program__body h3{font-weight:800;font-style:italic;text-transform:uppercase;font-size:1.6rem;line-height:1.05;letter-spacing:.01em}
+.price b{font-weight:900;font-style:italic;font-size:3.4rem}
+.program__body .price b{font-size:2rem}
+.cost b{font-weight:900;font-style:italic;font-size:2rem}
+.time{font-weight:800;font-size:1.3rem;letter-spacing:.02em}
+.what{font-size:1.1rem;font-weight:700;letter-spacing:.04em}
+.feature b{font-size:2.6rem;font-style:italic}
+.feature{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:1rem}
+.btn{text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;font-weight:800;font-style:italic}
+.btn--sm{font-size:.95rem}
+.tab{text-transform:uppercase;letter-spacing:.05em;font-size:1.05rem;font-weight:800}
+.tag{font-size:.85rem;letter-spacing:.1em;font-weight:800}
+.eyebrow{font-size:.95rem;letter-spacing:.18em;font-weight:800}
+.hero__promo strong{font-size:3.4rem;font-weight:900}
+.logo__word{font-size:2.2rem}
+.nav__links{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:1.05rem}
+.contact__item a b{font-size:1.6rem;font-weight:800}
+.partners span{text-transform:uppercase;letter-spacing:.05em;font-size:1rem}
+.lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden;font-family:var(--display);font-weight:800;font-size:.95rem;letter-spacing:.06em}
+.lang a{padding:6px 11px;opacity:.7}
+.lang a.is-active{background:#fff;color:var(--navy);opacity:1}
+@media (max-width:760px){.lang{margin-left:auto}.nav__toggle{margin-left:12px}}
