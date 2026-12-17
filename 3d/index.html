@@ -338,14 +338,14 @@ const views={'Tổng quan':[P(58,46,62),P(56,0,14)],'Từ trên xuống':[P(56,1
  'Dãy sân 8–10':[P(30,24,38),P(31,0,4)],'Cụm sân 1–3':[P(98,24,48),P(98,0,14)],'Hệ làm mát':[P(80,17,44),P(96,3,14)],'Khu café':[P(72,7,16),P(65,.5,5)],'Bãi xe':[P(118,30,58),P(110,0,22)]};
 let tw=null;
 let K=1;
-function fly(pos,tgt,dur=1300){pos=tgt.clone().add(pos.clone().sub(tgt).multiplyScalar(K));tw={p0:cam.position.clone(),t0:ctl.target.clone(),p1:pos,t1:tgt,s:performance.now(),d:matchMedia('(prefers-reduced-motion:reduce)').matches?1:dur};}
+function fly(pos,tgt,dur=1300,k=K){pos=tgt.clone().add(pos.clone().sub(tgt).multiplyScalar(k));tw={p0:cam.position.clone(),t0:ctl.target.clone(),p1:pos,t1:tgt,s:performance.now(),d:matchMedia('(prefers-reduced-motion:reduce)').matches?1:dur};}
 const vEl=document.getElementById('views');
 vEl.innerHTML=Object.keys(views).map(k=>`<button data-v="${k}">${k}</button>`).join('');
 vEl.onclick=e=>{const k=e.target.dataset.v;if(k)fly(...views[k]);};
 const cEl=document.getElementById('courts');
 const sorted=[...courtList].sort((a,b)=>a.no-b.no);
 cEl.innerHTML=sorted.map(c=>`<button data-c="${c.no}">${String(c.no).padStart(2,'0')}</button>`).join('');
-function flyCourt(no){const c=courtList.find(c=>c.no==no);const v=c.v;const o=c.vert?P(v.x+3.5,4.2,v.z+12):P(v.x+12,4.2,v.z+3.5);fly(o,P(v.x,.4,v.z));}
+function flyCourt(no){const c=courtList.find(c=>c.no==no);const v=c.v;const o=c.vert?P(v.x+3.5,4.2,v.z+12):P(v.x+12,4.2,v.z+3.5);if(K>1)o.y+=4;fly(o,P(v.x,.4,v.z),1300,Math.min(K,1.25));}
 cEl.onclick=e=>{const n=e.target.dataset.c;if(n)flyCourt(n);};
 const hud=document.getElementById('hud'),ht=document.getElementById('hudtog'),small=()=>matchMedia('(max-width:700px)').matches;
 const setMin=m=>{hud.classList.toggle('min',m);ht.textContent=m?'Tuỳ chọn ▾':'Ẩn tuỳ chọn ▴';ht.setAttribute('aria-expanded',!m);};
