@@ -218,3 +218,11 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .lang a{padding:6px 11px;opacity:.7}
 .lang a.is-active{background:#fff;color:var(--navy);opacity:1}
 @media (max-width:760px){.lang{margin-left:auto}.nav__toggle{margin-left:12px}}
+
+/* social links */
+.socials{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.socials a{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:var(--navy);color:#fff;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.05em;transition:background .15s,transform .15s}
+.socials a:hover{background:var(--orange);transform:translateY(-2px)}
+.socials svg{width:17px;height:17px;fill:currentColor}
+.socials--footer a{background:rgba(255,255,255,.08);color:#fff!important}
+.socials--footer a:hover{background:var(--orange)}
