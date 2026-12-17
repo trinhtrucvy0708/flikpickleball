@@ -230,3 +230,30 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 /* brand logo */
 .logo img{height:46px;width:auto;border-radius:8px;box-shadow:0 4px 14px -6px rgba(0,0,0,.6)}
 .footer__logo{height:60px;width:auto;border-radius:10px;margin-bottom:8px}
+
+/* hero with ALOBO booking card */
+.hero__content{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:end}
+.hero__promo{position:static;display:inline-flex;margin-top:28px}
+.booking{background:#fff;color:var(--ink);border-radius:22px;padding:24px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border-top:6px solid var(--orange)}
+.booking__kicker{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--orange);font-size:.95rem}
+.booking__title{font-family:var(--display);font-weight:900;font-style:italic;text-transform:uppercase;font-size:1.9rem;line-height:1;color:var(--navy);margin:4px 0 14px}
+.booking__qr{display:block;width:200px;margin:0 auto 12px;padding:8px;border:2px solid var(--line);border-radius:16px;transition:transform .2s}
+.booking__qr:hover{transform:scale(1.03)}
+.booking__qr img{width:100%;height:auto}
+.booking__sub{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+.booking__alt{display:inline-block;margin-top:12px;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--navy)}
+.booking__alt:hover{color:var(--orange)}
+@media (max-width:960px){
+  .hero__content{grid-template-columns:1fr;gap:32px;padding-bottom:48px}
+  .booking{max-width:380px;width:100%}
+}
+.hero__shade{background:linear-gradient(90deg,rgba(2,36,74,.88) 0%,rgba(2,36,74,.55) 45%,rgba(2,36,74,.12) 100%),linear-gradient(0deg,rgba(2,36,74,.55),transparent 35%)}
+.hero__bg{object-position:center 45%}
+@media (max-width:760px){
+  .nav__inner{gap:10px}
+  .logo img{height:36px}
+  .nav__cta{display:inline-flex;padding:8px 12px;font-size:.85rem;margin-left:auto}
+  .lang{margin-left:0}
+  .lang a{padding:5px 8px}
+  .nav__toggle{margin-left:0}
+}
